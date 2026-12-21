@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -eu
+cd -- "$(dirname -- "$0")"
+system=$(nix eval --impure --raw --expr builtins.currentSystem)
+exec nix build "git+file://$PWD#checks.$system.site" --no-link -L "$@"
